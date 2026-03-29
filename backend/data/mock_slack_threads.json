@@ -1,0 +1,21 @@
+[
+  {
+    "incident_id": "INC-001",
+    "messages": [
+      {"author": "alice_oncall", "content": "Orders DB is acting up. P99 latency is over 5 seconds.", "timestamp": "2026-03-01T10:01:00Z"},
+      {"author": "bob_dba", "content": "Looking at Datadog. CPU is pegged at 99%.", "timestamp": "2026-03-01T10:02:00Z"},
+      {"author": "bob_dba", "content": "Looks like the monthly BI reporting script was executed on the primary writer instead of the read replica.", "timestamp": "2026-03-01T10:05:00Z"},
+      {"author": "alice_oncall", "content": "Can we kill the query?", "timestamp": "2026-03-01T10:06:00Z"},
+      {"author": "bob_dba", "content": "Yes, I ran `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE query ILIKE '%monthly_report%';`. CPU is recovering back to 15%. All green.", "timestamp": "2026-03-01T10:10:00Z"}
+    ]
+  },
+  {
+    "incident_id": "INC-002",
+    "messages": [
+      {"author": "charlie_sre", "content": "Getting alerted for high 502s from payment gateway.", "timestamp": "2026-03-15T14:31:00Z"},
+      {"author": "alice_oncall", "content": "Checking nginx error logs... `accept4() failed (24: Too many open files)`", "timestamp": "2026-03-15T14:33:00Z"},
+      {"author": "charlie_sre", "content": "I'm updating the `worker_connections` in `nginx.conf` and reloading. Oh, also need to check `ulimit -n` on the hosts.", "timestamp": "2026-03-15T14:35:00Z"},
+      {"author": "charlie_sre", "content": "Reloaded. 502s are dropping.", "timestamp": "2026-03-15T14:40:00Z"}
+    ]
+  }
+]
