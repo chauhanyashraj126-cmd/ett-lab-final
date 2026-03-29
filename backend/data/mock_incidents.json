@@ -1,0 +1,29 @@
+[
+  {
+    "id": "INC-001",
+    "title": "High Latency on Orders Database",
+    "description": "Database CPU spiked to 99%, causing timeouts on the /api/orders endpoint. Resolved by killing long-running reporting queries.",
+    "created_at": "2026-03-01T10:00:00Z",
+    "status": "resolved",
+    "severity": "P1",
+    "service": "orders-db"
+  },
+  {
+    "id": "INC-002",
+    "title": "Payment API Gateway 502 Bad Gateway",
+    "description": "Nginx proxy ran out of file descriptors. Increased worker_connections and restarted.",
+    "created_at": "2026-03-15T14:30:00Z",
+    "status": "resolved",
+    "severity": "P2",
+    "service": "payment-gateway"
+  },
+  {
+    "id": "INC-003",
+    "title": "Redis Cache OOM Crash",
+    "description": "Redis eviction policy wasn't configured, leading to OOM crash. Configured allkeys-lru and restarted.",
+    "created_at": "2026-04-01T09:15:00Z",
+    "status": "resolved",
+    "severity": "P2",
+    "service": "user-cache"
+  }
+]
